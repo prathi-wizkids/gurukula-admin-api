@@ -1,0 +1,75 @@
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches:
+      - deploy-action-test  # Must match your branch name
+
+permissions:
+  id-token: write      # Needed for OIDC auth
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      PROJECT_ID: dev-wow-apps
+      RUN_REGION: asia-south1
+      SERVICE_NAME: dev-wz-opmate-consupport-ms
+      VPC_CONNECTOR: dev-wz-vpc-connector
+      REPO_NAME: wz-dev-registry
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Print OIDC token claims (optional debug)
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const idToken = await core.getIDToken();
+            const base64Payload = idToken.split('.')[1];
+            const payload = JSON.parse(Buffer.from(base64Payload, 'base64').toString());
+            console.log("OIDC token claims:", JSON.stringify(payload, null, 2));
+
+      - name: Authenticate to GCP via OIDC
+        uses: google-github-actions/auth@v2
+        with:
+          token_format: access_token
+          workload_identity_provider: projects/905716742472/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: wz-kidsdev-service-account@dev-wow-apps.iam.gserviceaccount.com
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform
+          cleanup_credentials: true
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+          install_components: 'beta'
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker asia-south1-docker.pkg.dev --quiet
+
+      - name: Build and push image to Artifact Registry
+        run: |
+          docker build -t asia-south1-docker.pkg.dev/${PROJECT_ID}/${REPO_NAME}/${SERVICE_NAME}:${{ github.sha }} .
+          docker push asia-south1-docker.pkg.dev/${PROJECT_ID}/${REPO_NAME}/${SERVICE_NAME}:${{ github.sha }}
+
+      - name: Deploy to Cloud Run (private VPC with ALB ingress)
+        run: |
+          gcloud run deploy ${SERVICE_NAME} \
+            --region ${RUN_REGION} \
+            --image asia-south1-docker.pkg.dev/${PROJECT_ID}/${REPO_NAME}/${SERVICE_NAME}:${{ github.sha }} \
+            --platform managed \
+            --allow-unauthenticated \
+            --ingress internal-and-cloud-load-balancing \
+            --memory 512Mi \
+            --cpu 1 \
+            --max-instances 1 \
+            --port 8080 \
+            --timeout 300s \
+            --vpc-connector ${VPC_CONNECTOR} \
+            --vpc-egress all-traffic \
+            --service-account wz-kidsdev-service-account@dev-wow-apps.iam.gserviceaccount.com \
+            --set-env-vars "DB_HOST=${{ secrets.CON_DB_HOST }},DB_USER=${{ secrets.CON_DB_USERNAME }},DB_PASSWORD=${{ secrets.CON_DB_PASSWORD }},DB_NAME=${{ secrets.CON_DB_NAME }},DB_SCHEMA=${{ secrets.CON_DB_SCHEMA }},DB_PORT=${{ secrets.CON_DB_PORT }},CON_ADMIN_USER=${{ secrets.CON_ADMIN_USER }},CON_ADMIN_PASSWORD_HASH=${{ secrets.CON_ADMIN_PASSWORD_HASH }},CON_JWT_SECRET=${{ secrets.CON_JWT_SECRET }},CON_JWT_EXPIRES_IN=${{ secrets.CON_JWT_EXPIRES_IN }},CON_NODE_ENV=${{ secrets.CON_NODE_ENV }}"

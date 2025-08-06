@@ -1,0 +1,93 @@
+Can you please create the following teachers, students, subject, topics in production level to test functionality:
+Teachers 
+Teacher1 Name: Ma Bhavani
+emaiId: bhavani@wizkids.guru
+Level : L8,L9
+
+Teacher2 Name: Bhairavi Devi
+emaiId: bhairavi@wizkids.guru
+Level : L9,L10
+
+Subjects
+subject Name: L9 Math 
+subject level: L9
+Subject image_url: https://unsplash.com/photos/a-pile-of-plastic-letters-and-numbers-on-a-pink-and-blue-background-5u6bz2tYhX8
+
+subject Name: L10 Math 
+subject level: L10
+Subject image_url: https://unsplash.com/photos/brown-pencil-on-equation-paper-ViEBSoZH6M4
+
+subject Name: English
+subject level: L9
+Subject image_url: https://unsplash.com/photos/opened-how-to-know-youve-evolved-book-IjpqsMP6RzY
+
+subject Name: Social Studies
+subject level: L9
+Subject image_url: https://unsplash.com/photos/desk-globe-on-table-nXt5HtLmlgE
+
+subject Name: Social
+subject level: L8
+Subject image_url: https://unsplash.com/photos/its-a-big-world-children-in-preschool-rd7CFPIBlG4
+
+subject Name: Kannada
+subject level: L8
+Subject image_url: https://images.unsplash.com/photo-1474557157379-8aa74a6ef541?q=80&w=400
+
+Topics
+topic Name: Mensuration
+subject Name + level :  L9 Math, L9
+topic image_url : https://unsplash.com/photos/an-open-notebook-sitting-on-top-of-a-wooden-table-4clPUZ09dZw
+
+topic Name: Fractions
+subject Name + level :  L9 Math, L9
+topic image_url : https://unsplash.com/photos/three-slices-of-grapefruit-on-a-pink-and-red-background-4eX8409AHms
+
+topic Name: Simple Equations
+subject Name + level :  L10 Math, L10
+topic image_url : https://unsplash.com/photos/mathematics-computation-05A-kdOH6Hw
+
+topic Name: Story of Rishis
+subject Name + level : English L9
+topic image_url : https://lh3.googleusercontent.com/d/1cGL-N2YTQGqIyKskqgBF03MfamL7mKjf
+
+topic Name: Geography
+subject Name + level : Social Studies L9
+topic image_url : https://unsplash.com/photos/a-satellite-image-of-a-large-body-of-water-MW1ErL9ILEM
+
+topic Name: Map work
+subject Name + level : Social Studies L9
+topic image_url : https://unsplash.com/photos/top-view-of-unrecognizable-young-couple-with-maps-planning-vacation-trip-holiday-desktop-travel-concept-w98knetr8EA
+
+topic Name: Continents
+subject Name + level : Social L8
+topic image_url : https://unsplash.com/photos/relief-map-of-the-world-with-soft-shadows-and-pastel-colors-concept-of-travel-and-exploration-3d-rendering-J5KImIpmScc
+
+topic Name: ದೇವಾಲಯಗಳು
+subject Name + level : Kannada L8
+topic image_url : https://unsplash.com/photos/a-stone-building-with-a-doorway-and-a-doorway-in-the-middle-15CyHA3FwY8
+
+The format of teacher assignment to a subject:
+
+teacher Name: Ma Bhavani
+subject Name - level: Kannada - L8, Social - L8, Social Studies - L9
+is this teacher allowed to approve this (subject + level): yes
+
+teacher Name: Bhairavi Devi 
+subject Name - level: L9 Math - L9, L10 Math - L10, English - L9
+is this teacher allowed to approve this (subject + level): yes
+
+Student
+Student Name: Shanti
+email id: shanti@wizkids.guru
+level : L8
+
+Student Name: Shiva Shakti
+email id: shakti@wizkids.guru
+level : L9
+
+Student Name: Sakshi Narayana
+email id: narayana@wizkids.guru
+level : L10
+
+Thanks
+
